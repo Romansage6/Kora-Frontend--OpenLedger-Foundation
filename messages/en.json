@@ -217,6 +217,7 @@
     "quickFilters": "Quick Filters",
     "marketplaceFilters": "Marketplace Filters",
     "filterInvoices": "Filter Invoices",
+    "filterSheetCloseAria": "Close filters",
     "active": "{count} active",
     "resetFilters": "Reset All Filters",
     "activeOnly": "Active Only",

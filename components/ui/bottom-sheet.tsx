@@ -8,6 +8,8 @@ interface BottomSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title?: string;
+  /** Accessible name for the header close (×) button. Pass a translated string. */
+  closeLabel?: string;
   children: React.ReactNode;
 }
 
@@ -30,6 +32,7 @@ export function BottomSheet({
   open,
   onOpenChange,
   title,
+  closeLabel = "Close",
   children,
 }: BottomSheetProps) {
   const titleId = useId();
@@ -157,7 +160,7 @@ export function BottomSheet({
               <h2 id={titleId} className="text-md font-bold text-zinc-150">{title}</h2>
               <button
                 onClick={() => onOpenChange(false)}
-                aria-label={`Close ${title}`}
+                aria-label={closeLabel}
                 className="rounded-lg p-1 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200 transition-colors"
               >
                 <X className="h-5 w-5" aria-hidden="true" />

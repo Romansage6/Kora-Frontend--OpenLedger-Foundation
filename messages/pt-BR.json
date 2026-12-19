@@ -217,6 +217,7 @@
     "quickFilters": "Filtros Rápidos",
     "marketplaceFilters": "Filtros do Mercado",
     "filterInvoices": "Filtrar Faturas",
+    "filterSheetCloseAria": "Fechar filtros",
     "active": "{count} ativo(s)",
     "resetFilters": "Redefinir Todos os Filtros",
     "activeOnly": "Apenas Ativas",

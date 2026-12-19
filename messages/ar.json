@@ -217,6 +217,7 @@
     "quickFilters": "فلاتر سريعة",
     "marketplaceFilters": "فلاتر السوق",
     "filterInvoices": "فلترة الفواتير",
+    "filterSheetCloseAria": "إغلاق الفلاتر",
     "active": "{count} نشط",
     "resetFilters": "إعادة تعيين كل الفلاتر",
     "activeOnly": "النشطة فقط",

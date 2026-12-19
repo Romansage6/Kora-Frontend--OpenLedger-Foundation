@@ -1100,6 +1100,7 @@ function MarketplaceContent() {
         open={isMobileDrawerOpen}
         onOpenChange={setIsMobileDrawerOpen}
         title={t("filterInvoices")}
+        closeLabel={t("filterSheetCloseAria")}
       >
         {renderFiltersList()}
       </BottomSheet>
