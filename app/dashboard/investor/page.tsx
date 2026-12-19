@@ -560,7 +560,8 @@ export default function InvestorDashboardPage() {
 
           {/* Positions data table */}
           <ErrorBoundary>
-            <Card id="investor-positions-card">
+            {/* scroll-mt clears the sticky 64px navbar when a digest deep link scrolls here */}
+            <Card id="investor-positions-card" className="scroll-mt-20">
               <CardHeader className="flex flex-row items-center justify-between gap-3">
                 <CardTitle>{t("positions.title")}</CardTitle>
                 <Badge variant="secondary">
