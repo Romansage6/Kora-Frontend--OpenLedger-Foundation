@@ -661,6 +661,11 @@ function MarketplaceContent() {
             value={filters.aprRange || [0, 50]}
             onChange={(val) => updateSingleFilter("aprRange", val)}
             formatLabel={(v) => `${v}%`}
+            getThumbLabel={(bound, formatted) =>
+              bound === "min"
+                ? t("aprMinAria", { value: formatted })
+                : t("aprMaxAria", { value: formatted })
+            }
           />
         </div>
       </div>
@@ -1107,6 +1112,9 @@ function MarketplaceContent() {
         open={isMobileDrawerOpen}
         onOpenChange={setIsMobileDrawerOpen}
         title={t("filterInvoices")}
+        dragHandleLabel={t("dragToClose")}
+        closeLabel={t("closeFilters")}
+        closeHint={t("sheetCloseHint")}
       >
         {renderFiltersList()}
       </BottomSheet>

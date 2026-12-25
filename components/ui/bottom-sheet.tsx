@@ -11,6 +11,10 @@ interface BottomSheetProps {
   children: React.ReactNode;
   /** Accessible label for the swipe-to-dismiss handle. Defaults to "Drag to close" */
   dragHandleLabel?: string;
+  /** Accessible label for the header close (×) button. Defaults to "Close {title}" */
+  closeLabel?: string;
+  /** Screen-reader hint describing the close affordances. Defaults to English copy. */
+  closeHint?: string;
 }
 
 /**
@@ -34,6 +38,8 @@ export function BottomSheet({
   title,
   children,
   dragHandleLabel = "Drag to close",
+  closeLabel,
+  closeHint = "Press Escape or activate the drag handle button to close this panel.",
 }: BottomSheetProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -160,7 +166,7 @@ export function BottomSheet({
 
           {/* Visually hidden description for screen readers — describes close affordances (#1213) */}
           <span id="bottom-sheet-close-hint" className="sr-only">
-            Press Escape or activate the drag handle button to close this panel.
+            {closeHint}
           </span>
 
           {/* Header with title and close button */}
@@ -171,7 +177,7 @@ export function BottomSheet({
               <h2 id={titleId} className="text-md font-bold text-zinc-150">{title}</h2>
               <button
                 onClick={() => onOpenChange(false)}
-                aria-label={`Close ${title}`}
+                aria-label={closeLabel ?? `Close ${title}`}
                 className="rounded-lg p-1 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200 transition-colors"
               >
                 <X className="h-5 w-5" aria-hidden="true" />

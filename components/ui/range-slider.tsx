@@ -13,6 +13,8 @@ interface RangeSliderProps {
   histogram?: Array<{ value: number; count: number }>;
   className?: string;
   disabled?: boolean;
+  /** Builds the accessible label for each thumb from its formatted value. Defaults to English. */
+  getThumbLabel?: (bound: "min" | "max", formattedValue: string) => string;
 }
 
 export function RangeSlider({
@@ -25,6 +27,8 @@ export function RangeSlider({
   histogram = [],
   className,
   disabled = false,
+  getThumbLabel = (bound, formattedValue) =>
+    `${bound === "min" ? "Minimum" : "Maximum"} value: ${formattedValue}`,
 }: RangeSliderProps) {
   const [minVal, maxVal] = value;
   const minValRef = useRef(minVal);
@@ -137,7 +141,7 @@ export function RangeSlider({
           step={step}
           value={minVal}
           disabled={disabled}
-          aria-label={`Minimum value: ${formatLabel(minVal)}`}
+          aria-label={getThumbLabel("min", formatLabel(minVal))}
           aria-valuemin={min}
           aria-valuemax={max}
           aria-valuenow={minVal}
@@ -162,7 +166,7 @@ export function RangeSlider({
           step={step}
           value={maxVal}
           disabled={disabled}
-          aria-label={`Maximum value: ${formatLabel(maxVal)}`}
+          aria-label={getThumbLabel("max", formatLabel(maxVal))}
           aria-valuemin={min}
           aria-valuemax={max}
           aria-valuenow={maxVal}
