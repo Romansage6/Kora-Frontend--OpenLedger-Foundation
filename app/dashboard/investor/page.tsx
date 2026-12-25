@@ -222,6 +222,17 @@ export default function InvestorDashboardPage() {
     target.scrollIntoView({ block: "start" });
   }, [isConnected, isInitialLoading, loadTimedOut]);
 
+  // Already on this page when a digest link is followed: only the hash changes,
+  // the component does not remount, so the ref above would block the second landing.
+  useEffect(() => {
+    const onHashChange = () => {
+      if (window.location.hash !== `#${DIGEST_DASHBOARD_SECTION_ID}`) return;
+      document.getElementById(DIGEST_DASHBOARD_SECTION_ID)?.scrollIntoView({ block: "start" });
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
   /**
    * Claiming yield moves funds, so it sits behind the same verification session
    * SME repayment does (#681). Previously this called `execute` directly, which
